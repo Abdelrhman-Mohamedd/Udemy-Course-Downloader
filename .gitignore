@@ -1,0 +1,12 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Generated build artifacts (distributed via GitHub Releases)
+dist/edge/
+dist/*.xpi
+dist/*.zip
+dist/edge-store-logo-300x300.png

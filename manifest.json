@@ -1,0 +1,60 @@
+{
+  "manifest_version": 2,
+  "name": "Udemy Course Downloader",
+  "version": "1.0",
+  "author": "Mister A",
+  "description": "Download single, selected, or all course videos, articles, and quizzes from Udemy with selectable video quality",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "udemy-course-downloader@mistera",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "https://www.udemy.com/course/*",
+    "https://*.udemycdn.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.udemy.com/course/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "32": "images/icon32.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}
